@@ -36,4 +36,14 @@ export const logVisit = (page, resumeVariant) =>
 
 export const getStats = () => api.get("/analytics/stats").then((r) => r.data);
 
+export const RESUME_URL = `${API_BASE}/resume`;
+export const getResumeInfo = () => api.get("/resume/info").then((r) => r.data);
+export const uploadResume = (file) => {
+  const formData = new FormData();
+  formData.append("file", file);
+  return api
+    .post("/resume", formData, { headers: { "Content-Type": "multipart/form-data" } })
+    .then((r) => r.data);
+};
+
 export default api;

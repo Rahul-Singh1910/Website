@@ -11,6 +11,8 @@ import {
   getMessages,
   markMessageRead,
   deleteMessage,
+  getResumeInfo,
+  uploadResume,
 } from "../api";
 
 export default function AdminDashboard() {
@@ -20,6 +22,10 @@ export default function AdminDashboard() {
   const [messages, setMessages] = useState([]);
   const [newProject, setNewProject] = useState({ title: "", description: "", tech_stack: "" });
   const [newExperience, setNewExperience] = useState({ role: "", company: "", duration: "", description: "" });
+  const [resumeInfo, setResumeInfo] = useState(null);
+  const [resumeFile, setResumeFile] = useState(null);
+  const [resumeUploading, setResumeUploading] = useState(false);
+  const [resumeMessage, setResumeMessage] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,6 +37,7 @@ export default function AdminDashboard() {
     getExperience().then(setExperience);
     getStats().then(setStats).catch(() => {});
     getMessages().then(setMessages).catch(() => {});
+    getResumeInfo().then(setResumeInfo).catch(() => {});
   }, [navigate]);
 
   const handleAddProject = async (e) => {
@@ -79,6 +86,25 @@ export default function AdminDashboard() {
 
   const unreadCount = messages.filter((m) => !m.read).length;
 
+  const handleResumeUpload = async (e) => {
+    e.preventDefault();
+    if (!resumeFile) return;
+    setResumeUploading(true);
+    setResumeMessage("");
+    try {
+      const updated = await uploadResume(resumeFile);
+      setResumeInfo(updated);
+      setResumeFile(null);
+      setResumeMessage("Resume updated — the live Download Resume button now serves this file.");
+    } catch (err) {
+      setResumeMessage(
+        err?.response?.data?.error || "Upload failed. Please try again."
+      );
+    } finally {
+      setResumeUploading(false);
+    }
+  };
+
   return (
     <div className="admin-dashboard">
       <div className="dashboard-header">
@@ -100,6 +126,29 @@ export default function AdminDashboard() {
           </div>
         </div>
       )}
+
+      <h3 className="section-subhead">Resume</h3>
+      <div className="add-project-form">
+        {resumeInfo ? (
+          <p className="resume-current-info">
+            Current file: <strong>{resumeInfo.filename}</strong>
+            {" "}— uploaded {new Date(resumeInfo.uploaded_at).toLocaleString()}
+          </p>
+        ) : (
+          <p className="resume-current-info">No resume uploaded yet.</p>
+        )}
+        <form onSubmit={handleResumeUpload}>
+          <input
+            type="file"
+            accept="application/pdf"
+            onChange={(e) => setResumeFile(e.target.files[0] || null)}
+          />
+          <button type="submit" disabled={!resumeFile || resumeUploading}>
+            {resumeUploading ? "Uploading..." : "Upload New Resume"}
+          </button>
+        </form>
+        {resumeMessage && <p className="resume-upload-message">{resumeMessage}</p>}
+      </div>
 
       <h3 className="section-subhead">
         Messages {unreadCount > 0 && <span className="unread-badge">{unreadCount} new</span>}

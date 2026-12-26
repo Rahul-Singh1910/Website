@@ -96,6 +96,21 @@ class Visit(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
+class Resume(db.Model):
+    __tablename__ = "resume"
+    id = db.Column(db.Integer, primary_key=True)
+    filename = db.Column(db.String(200), nullable=False)
+    content_type = db.Column(db.String(100), nullable=False, default="application/pdf")
+    data = db.Column(db.LargeBinary, nullable=False)
+    uploaded_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            "filename": self.filename,
+            "uploaded_at": self.uploaded_at.isoformat(),
+        }
+
+
 class Experience(db.Model):
     __tablename__ = "experience"
     id = db.Column(db.Integer, primary_key=True)

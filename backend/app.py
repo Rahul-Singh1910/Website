@@ -11,6 +11,7 @@ from routes.blog import blog_bp
 from routes.contact import contact_bp
 from routes.analytics import analytics_bp
 from routes.experience import experience_bp
+from routes.resume import resume_bp
 
 
 def create_app():
@@ -27,6 +28,7 @@ def create_app():
     app.register_blueprint(contact_bp, url_prefix="/api/contact")
     app.register_blueprint(analytics_bp, url_prefix="/api/analytics")
     app.register_blueprint(experience_bp, url_prefix="/api/experience")
+    app.register_blueprint(resume_bp, url_prefix="/api/resume")
 
     @app.route("/api/health")
     def health():

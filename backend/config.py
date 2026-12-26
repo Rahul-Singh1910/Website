@@ -20,3 +20,5 @@ class Config:
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "change-this-in-prod")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=12)
     CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
+    # Cap uploads (resume PDFs) at 8 MB.
+    MAX_CONTENT_LENGTH = 8 * 1024 * 1024

@@ -1,4 +1,4 @@
-import { logVisit } from "../api";
+import { logVisit, RESUME_URL } from "../api";
 
 export default function Resume() {
   const handleDownload = () => {
@@ -11,8 +11,8 @@ export default function Resume() {
       <p className="resume-note">
         Full breakdown of experience, projects, and skills.
       </p>
-      
-      <a href="/resumes/Rahul_Singh_CV.pdf"
+
+      <a href={RESUME_URL}
           download
           onClick={handleDownload}
           className="resume-btn"
