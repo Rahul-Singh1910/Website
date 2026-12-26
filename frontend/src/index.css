@@ -385,12 +385,35 @@ button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow
   box-shadow: 0 0 0 4px var(--ink);
 }
 
+.timeline-marker.is-current {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px rgba(201, 162, 39, 0.25);
+  animation: current-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes current-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px rgba(201, 162, 39, 0.25); }
+  50% { box-shadow: 0 0 0 4px var(--ink), 0 0 0 9px rgba(201, 162, 39, 0.08); }
+}
+
 .timeline-header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
   margin-bottom: 4px;
+}
+
+.timeline-current-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
 }
 
 .timeline-header h3 {

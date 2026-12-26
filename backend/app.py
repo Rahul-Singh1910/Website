@@ -101,6 +101,51 @@ def create_app():
         db.session.commit()
         return jsonify({"result": result})
 
+    @app.route("/api/add-fnmathlogic")
+    def add_fnmathlogic():
+        import os
+        from models import Experience
+
+        secret = request.args.get("key")
+        if secret != os.environ.get("SEED_SECRET"):
+            return jsonify({"error": "unauthorized"}), 401
+
+        result = []
+
+        existing = Experience.query.filter(
+            Experience.company.ilike("%FNMathLogic%")
+        ).first()
+        if not existing:
+            db.session.add(Experience(
+                role="Data Scientist",
+                company="FNMathLogic Consulting Services | Gurgaon, India",
+                duration="Aug 2026 - Present",
+                description=(
+                    "\u2022 Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
+                    "\u2022 Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
+                    "\u2022 Translating raw financial and operational data into structured insights for stakeholders.\n\n"
+                    "Technologies: Python, SQL, Power BI, Tableau, Excel"
+                ),
+                order=0,
+            ))
+            result.append("Added FNMathLogic experience.")
+        elif existing.role != "Data Scientist":
+            existing.role = "Data Scientist"
+            result.append("Updated FNMathLogic role title.")
+        else:
+            result.append("FNMathLogic experience already exists.")
+
+        juno = Experience.query.filter(
+            Experience.company.ilike("%Junomoneta%")
+        ).first()
+        if juno and juno.duration != "Aug 2025 - Aug 2026":
+            juno.duration = "Aug 2025 - Aug 2026"
+            juno.order = 1
+            result.append("Updated Junomoneta duration/order.")
+
+        db.session.commit()
+        return jsonify({"result": result})
+
     with app.app_context():
         db.create_all()
 

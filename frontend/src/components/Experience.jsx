@@ -17,19 +17,23 @@ export default function Experience() {
     <section className="experience" id="experience">
       <h2>Experience</h2>
       <div className="timeline">
-        {items.map((e) => (
-          <div key={e.id} className="timeline-item">
-            <div className="timeline-marker" />
-            <div className="timeline-content">
-              <div className="timeline-header">
-                <h3>{e.role}</h3>
-                <span className="timeline-duration">{e.duration}</span>
+        {items.map((e) => {
+          const isCurrent = (e.duration || "").toLowerCase().includes("present");
+          return (
+            <div key={e.id} className="timeline-item">
+              <div className={`timeline-marker${isCurrent ? " is-current" : ""}`} />
+              <div className="timeline-content">
+                <div className="timeline-header">
+                  <h3>{e.role}</h3>
+                  {isCurrent && <span className="timeline-current-badge">Current</span>}
+                  <span className="timeline-duration">{e.duration}</span>
+                </div>
+                <p className="timeline-company">{e.company}</p>
+                <p className="timeline-description">{e.description}</p>
               </div>
-              <p className="timeline-company">{e.company}</p>
-              <p className="timeline-description">{e.description}</p>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

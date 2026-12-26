@@ -52,9 +52,21 @@ with app.app_context():
     # --- Employment history ---
     if Experience.query.count() == 0:
         db.session.add(Experience(
+            role="Data Scientist",
+            company="FNMathLogic Consulting Services | Gurgaon, India",
+            duration="Aug 2026 - Present",
+            description=(
+                "• Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
+                "• Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
+                "• Translating raw financial and operational data into structured insights for stakeholders.\n\n"
+                "Technologies: Python, SQL, Power BI, Tableau, Excel"
+            ),
+            order=0,
+        ))
+        db.session.add(Experience(
             role="Assistant Research Analyst",
             company="Junomoneta Finsol Pvt. Ltd. | Surat, India",
-            duration="2025 - 2026",
+            duration="Aug 2025 - Aug 2026",
             description=(
                 "• Developed Python-based automated pipelines for analysing real-time and historical financial datasets using REST APIs.\n"
                 "• Built automated reporting systems that reduced manual effort by approximately 35% and improved reporting turnaround time.\n"
