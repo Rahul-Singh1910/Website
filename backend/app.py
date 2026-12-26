@@ -116,9 +116,9 @@ def create_app():
         target_company = "FNMathLogic Consulting Services | Gurgaon, India"
         target_duration = "Aug 2026 - Present"
         target_description = (
-            "\u2022 Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
-            "\u2022 Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
-            "\u2022 Translating raw financial and operational data into structured insights for stakeholders.\n\n"
+            "\u2022 Building credit risk models for banking and NBFC clients.\n"
+            "\u2022 Conducting exploratory data analysis (EDA) on credit bureau and bank data.\n"
+            "\u2022 Engagements for client TransUnion CIBIL, across bureau-data-driven analytics projects.\n\n"
             "Technologies: Python, SQL, Power BI, Tableau, Excel"
         )
 

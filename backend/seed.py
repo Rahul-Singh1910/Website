@@ -56,9 +56,9 @@ with app.app_context():
             company="FNMathLogic Consulting Services | Gurgaon, India",
             duration="Aug 2026 - Present",
             description=(
-                "• Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
-                "• Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
-                "• Translating raw financial and operational data into structured insights for stakeholders.\n\n"
+                "• Building credit risk models for banking and NBFC clients.\n"
+                "• Conducting exploratory data analysis (EDA) on credit bureau and bank data.\n"
+                "• Engagements for client TransUnion CIBIL, across bureau-data-driven analytics projects.\n\n"
                 "Technologies: Python, SQL, Power BI, Tableau, Excel"
             ),
             order=0,
