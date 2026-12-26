@@ -66,7 +66,7 @@ with app.app_context():
         db.session.add(Experience(
             role="Assistant Research Analyst",
             company="Junomoneta Finsol Pvt. Ltd. | Surat, India",
-            duration="Aug 2025 - Aug 2026",
+            duration="Aug 2025 - Apr 2026",
             description=(
                 "• Developed Python-based automated pipelines for analysing real-time and historical financial datasets using REST APIs.\n"
                 "• Built automated reporting systems that reduced manual effort by approximately 35% and improved reporting turnaround time.\n"

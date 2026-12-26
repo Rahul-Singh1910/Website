@@ -159,8 +159,8 @@ def create_app():
         juno = Experience.query.filter(
             Experience.company.ilike("%Junomoneta%")
         ).first()
-        if juno and juno.duration != "Aug 2025 - Aug 2026":
-            juno.duration = "Aug 2025 - Aug 2026"
+        if juno and juno.duration != "Aug 2025 - Apr 2026":
+            juno.duration = "Aug 2025 - Apr 2026"
             juno.order = 1
             result.append("Updated Junomoneta duration/order.")
 
