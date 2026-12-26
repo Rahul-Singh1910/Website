@@ -6,9 +6,15 @@ class Config:
         "DATABASE_URL", "sqlite:///portfolio.db"
     )
     # Supabase/Neon give postgres:// URLs; SQLAlchemy needs postgresql://
+    # and we pin the psycopg2 driver explicitly, since newer SQLAlchemy
+    # otherwise defaults to the psycopg (v3) driver, which isn't installed.
     if SQLALCHEMY_DATABASE_URI.startswith("postgres://"):
         SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace(
-            "postgres://", "postgresql://", 1
+            "postgres://", "postgresql+psycopg2://", 1
+        )
+    elif SQLALCHEMY_DATABASE_URI.startswith("postgresql://"):
+        SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace(
+            "postgresql://", "postgresql+psycopg2://", 1
         )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "change-this-in-prod")
