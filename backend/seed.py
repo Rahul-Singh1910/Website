@@ -59,7 +59,7 @@ with app.app_context():
                 "• Building credit risk models for banking and NBFC clients.\n"
                 "• Conducting exploratory data analysis (EDA) on credit bureau and bank data.\n"
                 "• Engagements for client TransUnion CIBIL, across bureau-data-driven analytics projects.\n\n"
-                "Technologies: Python, SQL, Power BI, Tableau, Excel"
+                "Technologies: Python, PySpark, SparklyR, R, SQL, Excel"
             ),
             order=0,
         ))

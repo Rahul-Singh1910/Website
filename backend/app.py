@@ -119,7 +119,7 @@ def create_app():
             "\u2022 Building credit risk models for banking and NBFC clients.\n"
             "\u2022 Conducting exploratory data analysis (EDA) on credit bureau and bank data.\n"
             "\u2022 Engagements for client TransUnion CIBIL, across bureau-data-driven analytics projects.\n\n"
-            "Technologies: Python, SQL, Power BI, Tableau, Excel"
+            "Technologies: Python, PySpark, SparklyR, R, SQL, Excel"
         )
 
         existing = Experience.query.filter(
