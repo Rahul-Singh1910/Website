@@ -4,6 +4,7 @@ from flask_jwt_extended import JWTManager
 
 from config import Config
 from models import db
+from limiter import limiter
 
 from routes.auth import auth_bp
 from routes.projects import projects_bp
@@ -21,6 +22,7 @@ def create_app():
     db.init_app(app)
     JWTManager(app)
     CORS(app, origins=app.config["CORS_ORIGINS"], supports_credentials=True)
+    limiter.init_app(app)
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(projects_bp, url_prefix="/api/projects")

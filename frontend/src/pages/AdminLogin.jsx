@@ -16,7 +16,11 @@ export default function AdminLogin() {
       localStorage.setItem("admin_token", data.access_token);
       navigate("/admin/dashboard");
     } catch (err) {
-      setError("Invalid username or password");
+      if (err?.response?.status === 429) {
+        setError("Too many login attempts. Please wait a minute and try again.");
+      } else {
+        setError("Invalid username or password");
+      }
     }
   };
 
