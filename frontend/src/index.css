@@ -188,7 +188,7 @@ body {
   border-radius: 10px;
   box-shadow: 0 4px 24px rgba(0,0,0,0.25);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  animation: rise 0.6s ease-out both;
+  animation: rise 0.6s ease-out backwards;
 }
 
 .project-card:hover {
@@ -612,6 +612,13 @@ button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow
   border-radius: 14px;
   padding: 26px 28px;
   overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-details-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.4);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.4), 0 0 0 1px rgba(201, 162, 39, 0.15);
 }
 
 .contact-details-card::before {
@@ -1302,8 +1309,14 @@ a { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(201, 162, 39, 0.3);
 }
 
-.scroll-to-top svg {
+.scroll-to-top-arrow {
   display: block;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid var(--ink);
+  border-right: 3px solid var(--ink);
+  transform: translateY(2px) rotate(-45deg);
+  border-radius: 1px;
 }
 
 @media (max-width: 768px) {
@@ -1314,8 +1327,9 @@ a { -webkit-tap-highlight-color: transparent; }
     height: 48px;
   }
 
-  .scroll-to-top svg {
-    width: 19px;
-    height: 19px;
+  .scroll-to-top-arrow {
+    width: 10px;
+    height: 10px;
+    border-width: 2.5px;
   }
 }
