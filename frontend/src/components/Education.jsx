@@ -32,10 +32,6 @@ const CERTIFICATIONS = [
     name: "Software Engineer",
     issuer: "HackerRank",
   },
-  {
-    name: "AI Internship",
-    issuer: "IBM SkillsBuild",
-  },
 ];
 
 export default function Education() {
@@ -58,7 +54,7 @@ export default function Education() {
         ))}
       </div>
 
-      <h3 className="certifications-heading">Certifications &amp; Training</h3>
+      <h3 className="certifications-heading" id="certifications">Certifications &amp; Training</h3>
       <div className="certifications-grid">
         {CERTIFICATIONS.map((c) => (
           <div className="certification-card" key={c.name}>
