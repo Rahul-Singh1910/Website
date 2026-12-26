@@ -21,7 +21,7 @@ export default function ScrollToTop() {
       onClick={handleClick}
       aria-label="Scroll to top"
     >
-      <span className="scroll-to-top-arrow" aria-hidden="true" />
+      <span className="scroll-to-top-arrow" aria-hidden="true">&#8593;</span>
     </button>
   );
 }
