@@ -5,6 +5,19 @@ from datetime import datetime
 db = SQLAlchemy()
 
 
+def _utc_iso(dt):
+    """Serialize a naive UTC datetime with an explicit 'Z' suffix.
+
+    datetime.utcnow() returns a naive datetime (no tzinfo), so plain
+    .isoformat() omits any timezone marker. Browsers then parse that
+    string as LOCAL time (per the JS Date spec), silently shifting
+    every timestamp by the viewer's UTC offset. Appending "Z" marks
+    it as UTC so the frontend converts it to the viewer's local time
+    correctly.
+    """
+    return dt.isoformat() + "Z"
+
+
 class Admin(db.Model):
     __tablename__ = "admins"
     id = db.Column(db.Integer, primary_key=True)
@@ -42,7 +55,7 @@ class Project(db.Model):
             "image_url": self.image_url,
             "featured": self.featured,
             "order": self.order,
-            "created_at": self.created_at.isoformat(),
+            "created_at": _utc_iso(self.created_at),
         }
 
 
@@ -61,7 +74,7 @@ class BlogPost(db.Model):
             "title": self.title,
             "slug": self.slug,
             "published": self.published,
-            "created_at": self.created_at.isoformat(),
+            "created_at": _utc_iso(self.created_at),
         }
         if full:
             data["content_md"] = self.content_md
@@ -84,7 +97,7 @@ class ContactMessage(db.Model):
             "email": self.email,
             "message": self.message,
             "read": self.read,
-            "created_at": self.created_at.isoformat(),
+            "created_at": _utc_iso(self.created_at),
         }
 
 
@@ -107,7 +120,7 @@ class Resume(db.Model):
     def to_dict(self):
         return {
             "filename": self.filename,
-            "uploaded_at": self.uploaded_at.isoformat(),
+            "uploaded_at": _utc_iso(self.uploaded_at),
         }
 
 
