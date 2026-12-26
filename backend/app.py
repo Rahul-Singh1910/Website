@@ -112,28 +112,49 @@ def create_app():
 
         result = []
 
+        target_role = "Data Scientist"
+        target_company = "FNMathLogic Consulting Services | Gurgaon, India"
+        target_duration = "Aug 2026 - Present"
+        target_description = (
+            "\u2022 Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
+            "\u2022 Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
+            "\u2022 Translating raw financial and operational data into structured insights for stakeholders.\n\n"
+            "Technologies: Python, SQL, Power BI, Tableau, Excel"
+        )
+
         existing = Experience.query.filter(
             Experience.company.ilike("%FNMathLogic%")
         ).first()
         if not existing:
             db.session.add(Experience(
-                role="Data Scientist",
-                company="FNMathLogic Consulting Services | Gurgaon, India",
-                duration="Aug 2026 - Present",
-                description=(
-                    "\u2022 Working with a boutique BFSI analytics firm, supporting data-driven decision-making for financial-services clients.\n"
-                    "\u2022 Building and maintaining analytical pipelines and models using Python, SQL, and Power BI/Tableau.\n"
-                    "\u2022 Translating raw financial and operational data into structured insights for stakeholders.\n\n"
-                    "Technologies: Python, SQL, Power BI, Tableau, Excel"
-                ),
+                role=target_role,
+                company=target_company,
+                duration=target_duration,
+                description=target_description,
                 order=0,
             ))
             result.append("Added FNMathLogic experience.")
-        elif existing.role != "Data Scientist":
-            existing.role = "Data Scientist"
-            result.append("Updated FNMathLogic role title.")
         else:
-            result.append("FNMathLogic experience already exists.")
+            changed = []
+            if existing.role != target_role:
+                existing.role = target_role
+                changed.append("role")
+            if existing.company != target_company:
+                existing.company = target_company
+                changed.append("company")
+            if existing.duration != target_duration:
+                existing.duration = target_duration
+                changed.append("duration")
+            if existing.description != target_description:
+                existing.description = target_description
+                changed.append("description")
+            if existing.order != 0:
+                existing.order = 0
+                changed.append("order")
+            result.append(
+                f"Updated FNMathLogic fields: {', '.join(changed)}." if changed
+                else "FNMathLogic experience already up to date."
+            )
 
         juno = Experience.query.filter(
             Experience.company.ilike("%Junomoneta%")
