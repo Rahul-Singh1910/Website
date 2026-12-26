@@ -1,15 +1,16 @@
 const FACTS = [
   { label: "Domain", value: "Computer Science & Engineering – Data Science" },
   { label: "Languages", value: "English, Hindi, Bengali" },
-  { label: "Visualization", value: "Tableau, Power BI" },
-  { label: "Other Skills", value: "Excel, AWS (Beginner), R" },
+  { label: "Big Data Tools", value: "PySpark, SparklyR" },
+  { label: "Other Skills", value: "Excel, AWS (Beginner)" },
   { label: "Interests", value: "Travelling, Cricket, Cooking, Teaching" },
 ];
 
 const SKILLS = [
   { name: "Python", level: 85 },
   { name: "SQL", level: 80 },
-  { name: "Power BI", level: 80 },
+  { name: "PySpark", level: 78 },
+  { name: "R", level: 72 },
   { name: "Machine Learning", level: 80 },
   { name: "Java", level: 70 },
 ];

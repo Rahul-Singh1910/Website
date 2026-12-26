@@ -19,6 +19,25 @@ const EDUCATION = [
   },
 ];
 
+const CERTIFICATIONS = [
+  {
+    name: "NISM Series VIII — Equity Derivatives",
+    issuer: "NISM",
+  },
+  {
+    name: "SQL (Advanced)",
+    issuer: "HackerRank",
+  },
+  {
+    name: "Software Engineer",
+    issuer: "HackerRank",
+  },
+  {
+    name: "AI Internship",
+    issuer: "IBM SkillsBuild",
+  },
+];
+
 export default function Education() {
   return (
     <section className="education" id="education">
@@ -35,6 +54,16 @@ export default function Education() {
               <p className="timeline-company">{e.school}</p>
               <p className="timeline-description">{e.detail}</p>
             </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="certifications-heading">Certifications &amp; Training</h3>
+      <div className="certifications-grid">
+        {CERTIFICATIONS.map((c) => (
+          <div className="certification-card" key={c.name}>
+            <span className="certification-name">{c.name}</span>
+            <span className="certification-issuer">{c.issuer}</span>
           </div>
         ))}
       </div>

@@ -11,13 +11,24 @@ export default function Experience() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading || items.length === 0) return null;
+  if (!loading && items.length === 0) return null;
 
   return (
     <section className="experience" id="experience">
       <h2>Experience</h2>
       <div className="timeline">
-        {items.map((e) => {
+        {loading && [0, 1].map((i) => (
+          <div key={i} className="timeline-item">
+            <div className="timeline-marker" />
+            <div className="timeline-content">
+              <div className="skeleton-line skeleton-title" style={{ maxWidth: "220px" }} />
+              <div className="skeleton-line skeleton-short" style={{ maxWidth: "280px" }} />
+              <div className="skeleton-line" />
+              <div className="skeleton-line skeleton-short" />
+            </div>
+          </div>
+        ))}
+        {!loading && items.map((e) => {
           const isCurrent = (e.duration || "").toLowerCase().includes("present");
           return (
             <div key={e.id} className="timeline-item">

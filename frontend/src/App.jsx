@@ -15,6 +15,7 @@ import Education from "./components/Education";
 import NavBar from "./components/NavBar";
 import RotatingTitle from "./components/RotatingTitle";
 import Reveal from "./components/Reveal";
+import ScrollToTop from "./components/ScrollToTop";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import { logVisit } from "./api";
@@ -33,7 +34,7 @@ function Home() {
           <ProfilePhoto />
           <RotatingTitle />
           <h1>Rahul Singh</h1>
-          <p>Data Analyst and software professional turning raw data into clear, actionable insights through Python, SQL, Power BI and a builder's mindset.</p>
+          <p>Data Scientist turning credit bureau and bank data into actionable risk insights through Python, PySpark, R and SQL.</p>
           <Social />
         </div>
       </header>
@@ -57,6 +58,7 @@ function Home() {
         </section>
       </Reveal>
       <Reveal><ContactForm /></Reveal>
+      <ScrollToTop />
     </div>
   );
 }
