@@ -2,7 +2,7 @@ import { useState } from "react";
 import { submitContactForm } from "../api";
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState(null);
 
   const handleChange = (e) =>
@@ -14,7 +14,7 @@ export default function ContactForm() {
     try {
       await submitContactForm(form);
       setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", message: "", website: "" });
     } catch (err) {
       setStatus("error");
     }
@@ -24,6 +24,15 @@ export default function ContactForm() {
     <section className="contact">
       <h2>Get in touch</h2>
       <div className="contact-card" onSubmit={handleSubmit}>
+        <input
+          name="website"
+          value={form.website}
+          onChange={handleChange}
+          className="hp-field"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <input
           name="name"
           placeholder="Your name"

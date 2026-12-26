@@ -8,6 +8,13 @@ contact_bp = Blueprint("contact", __name__)
 @contact_bp.route("", methods=["POST"])
 def submit_message():
     data = request.get_json() or {}
+
+    # Honeypot: a hidden field real visitors never see or fill in.
+    # Bots that auto-fill every field will populate it, so if it's
+    # non-empty we quietly pretend to succeed without saving anything.
+    if data.get("website"):
+        return jsonify({"success": True}), 201
+
     name = data.get("name")
     email = data.get("email")
     message = data.get("message")

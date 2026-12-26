@@ -3,9 +3,11 @@ import { useNavigate } from "react-router-dom";
 import {
   getProjects,
   createProject,
+  updateProject,
   deleteProject,
   getExperience,
   createExperience,
+  updateExperience,
   deleteExperience,
   getStats,
   getMessages,
@@ -22,6 +24,8 @@ export default function AdminDashboard() {
   const [messages, setMessages] = useState([]);
   const [newProject, setNewProject] = useState({ title: "", description: "", tech_stack: "" });
   const [newExperience, setNewExperience] = useState({ role: "", company: "", duration: "", description: "" });
+  const [editingProjectId, setEditingProjectId] = useState(null);
+  const [editingExperienceId, setEditingExperienceId] = useState(null);
   const [resumeInfo, setResumeInfo] = useState(null);
   const [resumeFile, setResumeFile] = useState(null);
   const [resumeUploading, setResumeUploading] = useState(false);
@@ -42,32 +46,76 @@ export default function AdminDashboard() {
 
   const handleAddProject = async (e) => {
     e.preventDefault();
-    const created = await createProject({
+    const payload = {
       ...newProject,
       tech_stack: newProject.tech_stack.split(",").map((t) => t.trim()),
+    };
+    if (editingProjectId) {
+      const updated = await updateProject(editingProjectId, payload);
+      setProjects(projects.map((p) => (p.id === editingProjectId ? updated : p)));
+      setEditingProjectId(null);
+    } else {
+      const created = await createProject(payload);
+      setProjects([created, ...projects]);
+    }
+    setNewProject({ title: "", description: "", tech_stack: "" });
+  };
+
+  const handleEditProject = (p) => {
+    setEditingProjectId(p.id);
+    setNewProject({
+      title: p.title,
+      description: p.description,
+      tech_stack: (p.tech_stack || []).join(", "),
     });
-    setProjects([created, ...projects]);
+  };
+
+  const handleCancelEditProject = () => {
+    setEditingProjectId(null);
     setNewProject({ title: "", description: "", tech_stack: "" });
   };
 
   const handleDeleteProject = async (id) => {
     await deleteProject(id);
     setProjects(projects.filter((p) => p.id !== id));
+    if (editingProjectId === id) handleCancelEditProject();
   };
 
   const handleAddExperience = async (e) => {
     e.preventDefault();
-    const created = await createExperience({
-      ...newExperience,
-      order: experience.length,
+    if (editingExperienceId) {
+      const updated = await updateExperience(editingExperienceId, newExperience);
+      setExperience(experience.map((ex) => (ex.id === editingExperienceId ? updated : ex)));
+      setEditingExperienceId(null);
+    } else {
+      const created = await createExperience({
+        ...newExperience,
+        order: experience.length,
+      });
+      setExperience([...experience, created]);
+    }
+    setNewExperience({ role: "", company: "", duration: "", description: "" });
+  };
+
+  const handleEditExperience = (ex) => {
+    setEditingExperienceId(ex.id);
+    setNewExperience({
+      role: ex.role,
+      company: ex.company,
+      duration: ex.duration,
+      description: ex.description,
     });
-    setExperience([...experience, created]);
+  };
+
+  const handleCancelEditExperience = () => {
+    setEditingExperienceId(null);
     setNewExperience({ role: "", company: "", duration: "", description: "" });
   };
 
   const handleDeleteExperience = async (id) => {
     await deleteExperience(id);
     setExperience(experience.filter((e) => e.id !== id));
+    if (editingExperienceId === id) handleCancelEditExperience();
   };
 
   const handleMarkRead = async (id) => {
@@ -178,7 +226,7 @@ export default function AdminDashboard() {
       </div>
 
       <div onSubmit={handleAddProject} className="add-project-form">
-        <h3>Add Project</h3>
+        <h3>{editingProjectId ? "Edit Project" : "Add Project"}</h3>
         <input
           placeholder="Title"
           value={newProject.title}
@@ -194,20 +242,30 @@ export default function AdminDashboard() {
           value={newProject.tech_stack}
           onChange={(e) => setNewProject({ ...newProject, tech_stack: e.target.value })}
         />
-        <button onClick={handleAddProject}>Add Project</button>
+        <button onClick={handleAddProject}>
+          {editingProjectId ? "Save Changes" : "Add Project"}
+        </button>
+        {editingProjectId && (
+          <button type="button" className="form-cancel-btn" onClick={handleCancelEditProject}>
+            Cancel
+          </button>
+        )}
       </div>
 
       <div className="project-list">
         {projects.map((p) => (
           <div key={p.id} className="project-row">
             <strong>{p.title}</strong>
-            <button onClick={() => handleDeleteProject(p.id)}>Delete</button>
+            <span className="project-row-actions">
+              <button onClick={() => handleEditProject(p)}>Edit</button>
+              <button onClick={() => handleDeleteProject(p.id)}>Delete</button>
+            </span>
           </div>
         ))}
       </div>
 
       <div onSubmit={handleAddExperience} className="add-project-form">
-        <h3>Add Experience</h3>
+        <h3>{editingExperienceId ? "Edit Experience" : "Add Experience"}</h3>
         <input
           placeholder="Role (e.g. Assistant Research Analyst)"
           value={newExperience.role}
@@ -229,14 +287,24 @@ export default function AdminDashboard() {
           value={newExperience.description}
           onChange={(e) => setNewExperience({ ...newExperience, description: e.target.value })}
         />
-        <button onClick={handleAddExperience}>Add Experience</button>
+        <button onClick={handleAddExperience}>
+          {editingExperienceId ? "Save Changes" : "Add Experience"}
+        </button>
+        {editingExperienceId && (
+          <button type="button" className="form-cancel-btn" onClick={handleCancelEditExperience}>
+            Cancel
+          </button>
+        )}
       </div>
 
       <div className="project-list">
         {experience.map((e) => (
           <div key={e.id} className="project-row">
             <strong>{e.role} — {e.company}</strong>
-            <button onClick={() => handleDeleteExperience(e.id)}>Delete</button>
+            <span className="project-row-actions">
+              <button onClick={() => handleEditExperience(e)}>Edit</button>
+              <button onClick={() => handleDeleteExperience(e.id)}>Delete</button>
+            </span>
           </div>
         ))}
       </div>

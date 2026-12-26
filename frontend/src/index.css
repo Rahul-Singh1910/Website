@@ -249,6 +249,15 @@ body {
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .contact-card:hover {
   transform: translateY(-4px);
   border-color: rgba(201, 162, 39, 0.4);
@@ -379,6 +388,23 @@ button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow
 .project-row:hover {
   background: rgba(201, 162, 39, 0.06);
   padding-left: 10px;
+}
+
+.project-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.form-cancel-btn {
+  background: transparent;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: var(--paper-dim);
+  margin-left: 10px;
+}
+
+.form-cancel-btn:hover {
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--paper);
 }
 
 @media (max-width: 640px) {
